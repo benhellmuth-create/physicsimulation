@@ -3,12 +3,16 @@ package physics;
 import java.util.ArrayList;
 import java.util.List;
 
+
+
 public class PhysicsWorld {
 
     private List<Particle> particles;
     private ForceCalculator forceCalculator;
-
+    private double width = 1000;
+    private double height = 700;
     public PhysicsWorld() {
+
         particles = new ArrayList<>();
 
         // Stärke der Wechselwirkung und Softening
@@ -64,6 +68,39 @@ public class PhysicsWorld {
             particle.setAcceleration(acceleration);
 
             particle.update(deltaTime);
+            checkWalls(particle);
+        }
+
+    }
+    private void checkWalls(Particle particle) {
+
+        Vector position = particle.getPosition();
+        Vector velocity = particle.getVelocity();
+
+        double radius = particle.getRadius();
+
+        // Linke Wand
+        if (position.x - radius < 0) {
+            position.x = radius;
+            velocity.x = Math.abs(velocity.x);
+        }
+
+        // Rechte Wand
+        if (position.x + radius > width) {
+            position.x = width - radius;
+            velocity.x = -Math.abs(velocity.x);
+        }
+
+        // Obere Wand
+        if (position.y - radius < 0) {
+            position.y = radius;
+            velocity.y = Math.abs(velocity.y);
+        }
+
+        // Untere Wand
+        if (position.y + radius > height) {
+            position.y = height - radius;
+            velocity.y = -Math.abs(velocity.y);
         }
     }
 }
