@@ -16,7 +16,7 @@ public class PhysicsWorld {
         particles = new ArrayList<>();
 
         // Stärke der Wechselwirkung und Softening
-        forceCalculator = new ForceCalculator(900, 300);
+        forceCalculator = new ForceCalculator(1200, 300);
     }
 
     // Partikel zur Welt hinzufügen
