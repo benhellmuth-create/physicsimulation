@@ -237,7 +237,7 @@ public void start(Stage stage) {
             int type = Math.random() < 0.5 ? 1 : -1;
 
             world.addParticle(
-                    new Particle(new Vector(x, y), 10, 20, type)
+                    new Particle(new Vector(x, y), 10, 5, type)
             );
         }
 
